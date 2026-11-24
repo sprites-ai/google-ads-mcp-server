@@ -6,7 +6,7 @@
   "version": "1.0.0",
   "websiteUrl": "https://www.sprites.ai/mcp/google-ads",
   "repository": {
-    "url": "https://github.com/sprites-mcp/google-ads-mcp-server",
+    "url": "https://github.com/sprites-ai/google-ads-mcp-server",
     "source": "github"
   },
   "icons": [
