@@ -170,7 +170,7 @@ after you confirm (`approve_change`). Nothing is applied by the model on its own
 ## Permissions
 
 - **OAuth.** You sign in with Google once, inside Sprites. Sprites requests the Google Ads API scope `https://www.googleapis.com/auth/adwords` and `https://www.googleapis.com/auth/content` (Merchant Center, for Shopping), plus `openid email profile`.
-- **Developer token.** Not needed on your side. Sprites is a Google Partner and connects to Google Ads through that integration, so you do not apply for a developer token, pick an access level (Explorer, Basic or Standard), or create a Google Cloud OAuth client.
+- **API access.** Not needed on your side. Google sunset developer tokens on September 9, 2026, and API access now belongs to a Google Cloud project with an approved access level (Explorer, Basic or Standard). Sprites uses its own approved project, so you do not create a Cloud project, apply for an access level, or set up an OAuth client.
 - **Account access.** Sprites acts with the access your Google login has on the account. A user with read-only access in Google Ads can be reported on but not changed.
 - **Your AI client never holds a Google credential.** It holds a Sprites OAuth token, bound to `https://mcp.sprites.ai/mcp`, which you can revoke from the client or from Sprites at any time.
 
@@ -241,12 +241,12 @@ rank their own built-in tools first (Cursor, Grok).
 
 ## Official server vs this one
 
-**Google Ads MCP server (googleads/google-ads-mcp).** Google publishes its own Google Ads MCP server as open source. It has three tools (a GAQL query runner, resource metadata and a list of accessible accounts) and is read-only by design. Google does not host it: you run it locally or on your own Cloud Run, with your own OAuth client and a developer token.
+**Google Ads MCP server (googleads/google-ads-mcp).** Google publishes its own Google Ads MCP server as open source. It has three tools (a GAQL query runner, resource metadata and a list of accessible accounts) and is read-only by design. Google does not host it: you run it locally or on your own Cloud Run, with your own Google Cloud project, approved API access level and OAuth client.
 
 | | Official / self-hosted | Sprites (this server) |
 |---|---|---|
 | Where it runs | Your machine, or your own Cloud Run | Hosted: paste `https://mcp.sprites.ai/mcp` and sign in |
-| Credentials | Your OAuth client and a developer token | None to manage; connected once through a Google Partner integration |
+| Credentials | Your own Google Cloud project, API access level and OAuth client | None to manage; you sign in to Google once inside Sprites |
 | Tools | Three: GAQL search, resource metadata, accessible customers | Task tools: analyze, optimize, launch, change and more |
 | Writes | None, read-only by design | Budgets, bids, keywords, ads and campaigns, each an approval card |
 | Channels | Google Ads | Google Ads plus Meta, LinkedIn, TikTok, Reddit, Microsoft, GA4, SEO and Shopify |
@@ -261,8 +261,8 @@ No. It is a hosted remote MCP server. Paste `https://mcp.sprites.ai/mcp` into yo
 **Is this a Google Ads MCP server I have to host?**
 No. It is a hosted remote MCP server. You paste one HTTPS URL into your client and sign in. There is nothing to install and no API credential on your machine.
 
-**Does it need a Google Ads developer token?**
-Not from you. Google's own server and community servers do. Sprites connects through its Google Partner integration.
+**Do I need a Google Cloud project or API access of my own?**
+No. Developer tokens were sunset on September 9, 2026; API access now sits on a Google Cloud project. Google's own server and community servers need yours. Sprites uses its own approved project.
 
 **Can the agent spend money without asking?**
 No. Every write is an approval you see before it applies. In Claude and ChatGPT it is a card you can edit. In clients without cards (Codex, Cursor, Claude Code and others) Sprites returns the change and a gate id, and applies it only after you confirm.
