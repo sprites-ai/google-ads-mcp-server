@@ -1,10 +1,16 @@
 {
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
   "name": "ai.sprites/google-ads",
-  "title": "Google Ads by Sprites",
-  "description": "Google Ads for AI agents: read performance, change budgets and campaigns with approval.",
-  "version": "1.0.0",
+  "title": "Google Ads (Sprites)",
+  "description": "Read and change Google Ads campaigns, keywords and budgets. Every change waits for your approval.",
+  "version": "1.1.0",
   "websiteUrl": "https://www.sprites.ai/mcp/google-ads",
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://mcp.sprites.ai/mcp"
+    }
+  ],
   "repository": {
     "url": "https://github.com/sprites-ai/google-ads-mcp-server",
     "source": "github"
@@ -18,10 +24,15 @@
       ]
     }
   ],
-  "remotes": [
+  "packages": [
     {
-      "type": "streamable-http",
-      "url": "https://mcp.sprites.ai/mcp"
+      "registryType": "mcpb",
+      "identifier": "https://github.com/sprites-ai/google-ads-mcp-server/releases/download/v1.1.0/google-ads-mcp-server-1.1.0.mcpb",
+      "version": "1.1.0",
+      "fileSha256": "80fc7f8a2d9972bc1ff41509c65d58ce659f54ec2b087e3e086185cd2b9f01e2",
+      "transport": {
+        "type": "stdio"
+      }
     }
   ]
 }
