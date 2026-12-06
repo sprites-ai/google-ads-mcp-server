@@ -283,14 +283,14 @@ rank their own built-in tools first (Cursor, Grok).
 
 ## Official server vs this one
 
-**Google Ads MCP server (googleads/google-ads-mcp).** Google publishes its own Google Ads MCP server as open source. It has three tools (a GAQL query runner, resource metadata and a list of accessible accounts) and is read-only by design. Google does not host it: you run it locally or on your own Cloud Run, with your own Google Cloud project, approved API access level and OAuth client.
+**Google Ads MCP server (googleads/google-ads-mcp).** Google publishes its own Google Ads MCP server as open source. It answers reporting questions with GAQL, and it can now create assets, upload video and manage labels. It still cannot change campaigns, ads, budgets or bids. Google does not host it: you run it locally or on your own Cloud Run, with your own Google Cloud project, approved API access level and OAuth client.
 
 | | Official / self-hosted | Sprites (this server) |
 |---|---|---|
 | Where it runs | Your machine, or your own Cloud Run | Hosted: paste `https://mcp.sprites.ai/mcp` and sign in |
 | Credentials | Your own Google Cloud project, API access level and OAuth client | None to manage; you sign in to Google once inside Sprites |
-| Tools | Three: GAQL search, resource metadata, accessible customers | Task tools: analyze, optimize, launch, change and more |
-| Writes | None, read-only by design | Budgets, bids, keywords, ads and campaigns, each an approval card |
+| Tools | GAQL reporting, plus assets, video upload and labels | Task tools: analyze, optimize, launch, change and more |
+| Campaign-level writes | None: campaigns, ads, budgets and bids stay read-only | Budgets, bids, keywords, ads and campaigns, each an approval card |
 | Channels | Google Ads | Google Ads plus Meta, LinkedIn, TikTok, Reddit, Microsoft, GA4, SEO and Shopify |
 
 If you want exact answers to reporting questions and are happy to run a Python package with your own credentials, Google's server is good and free. Use Sprites when the answer should turn into a change, without hosting anything, or when Google Ads is one channel of several.
